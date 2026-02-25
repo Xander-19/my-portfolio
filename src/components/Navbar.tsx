@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
 import { FiSun, FiMoon } from 'react-icons/fi';
+import logo from '../assets/logoko.png';
 
 interface NavbarProps {
   isDark: boolean;
@@ -39,7 +40,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
             duration={500}
             className="text-lg font-bold text-navy dark:text-white cursor-pointer"
           >
-            AM<span className="text-accent">.</span>
+            <img src={logo} alt="AM logo" className="h-9 w-9" />
           </Link>
 
           {/* Desktop links */}
