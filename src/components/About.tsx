@@ -13,7 +13,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ margin: '-100px' }}
           transition={{ duration: 0.6 }}
           className="space-y-5 text-gray-600 dark:text-gray-300 leading-relaxed text-base sm:text-lg"
         >

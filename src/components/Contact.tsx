@@ -5,23 +5,35 @@ import SectionHeading from './SectionHeading';
 const contactLinks = [
   {
     label: 'Email',
-    href: 'mailto:alexander.madrigal@example.com',
+    href: 'mailto:madrigalalex2001@gmail.com',
     icon: FiMail,
-    text: 'alexander.madrigal@example.com',
+    text: 'madrigalalex2001@gmail.com',
   },
   {
     label: 'GitHub',
-    href: 'https://github.com/alexandermadrigal',
+    href: 'https://github.com/Xander-19',
     icon: FiGithub,
-    text: 'github.com/alexandermadrigal',
+    text: 'github.com/Xander-19',
   },
   {
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/alexandermadrigal',
+    href: 'https://www.linkedin.com/in/alexmadrigaljr/',
     icon: FiLinkedin,
-    text: 'linkedin.com/in/alexandermadrigal',
+    text: 'linkedin.com/in/alexmadrigaljr',
   },
 ];
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+};
 
 export default function Contact() {
   return (
@@ -33,15 +45,16 @@ export default function Contact() {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ margin: '-80px' }}
           className="space-y-5"
         >
           {contactLinks.map((link) => (
-            <a
+            <motion.a
               key={link.label}
+              variants={itemVariants}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -58,10 +71,10 @@ export default function Contact() {
                   {link.text}
                 </p>
               </div>
-            </a>
+            </motion.a>
           ))}
 
-          <div className="pt-4 text-center">
+          <motion.div variants={itemVariants} className="pt-4 text-center">
             <a
               href="/resume.pdf"
               download
@@ -70,7 +83,7 @@ export default function Contact() {
               <FiDownload size={18} />
               Download Resume
             </a>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
